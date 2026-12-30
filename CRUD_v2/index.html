@@ -1,16 +1,42 @@
-<h2 id="note-heading">My Notes</h2>
+<!doctype html>
+<html lang="en-US">
 
-<input id="note-title" type="text">
+    <head>
+      <meta charset="utf-8" /> 
+      <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+      <title>My Notes Page</title>
+      <style>
+        #note-list button {
+          margin-left: 8px;
+        }
+        .note-page { max-width: 700px; margin: 0 auto; font-family: Georgia, serif; }
+        .note-search { display: flex; justify-content: center; gap: 12px; }
+        @media (max-width: 500px) {
+          .note-search { flex-direction: column; }
+        }
+        #note-heading { text-align: center; }
+      </style>
+    </head>
+     
+  <body>
 
-<button id="save-note" type="submit">Add</button>
-<p id="note-status"></p>
+    <div class="note-page">
+    <h2 id="note-heading">My Notes</h2>
 
-<ul id="note-list"></ul>
+    <div class="note-search">
+      <input id="note-title" type="text">
+      <button id="save-note" type="submit">Add</button>
+    </div>
 
-<style>
-    #note-list button {
-      margin-left: 8px;
-    }
-</style>
+    <ul id="note-list"></ul>
+    <p id="note-status"></p>
+    </div>
 
-<script src="app.js"></script>        
+    <script src="app.js"></script>
+
+   </body>
+
+</html>
+
+ 
+

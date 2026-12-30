@@ -48,6 +48,7 @@ function showNotes() {
         const position = notes.findIndex((n) => n.id
         === note.id);
         notes.splice(position, 1);
+        document.querySelector("#note-status").textContent = "Note deleted";
         showNotes();
         });
       item.append(button);
