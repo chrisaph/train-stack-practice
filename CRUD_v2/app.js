@@ -32,12 +32,10 @@ let nextNoteID = 3;
 //READING
 
 function showNotes() {
-      const list = document.querySelector("#note-list");
-      list.innerHTML = "";
+      const table = document.querySelector("#note-rows");
+      table.innerHTML = "";
+      
       for (const note of notes) {
-        const item = document.createElement("li");
-        item.textContent = note.name;
-        list.append(item);
         
 //DELETE: Pattern: a button for each 
 // item that finds its position, then removes it.
@@ -51,7 +49,6 @@ function showNotes() {
         document.querySelector("#note-status").textContent = "Note deleted";
         showNotes();
         });
-      item.append(button);
 
   /* UPDATE/EDIT: Pattern: 
   a button that asks for a new value, 
@@ -65,10 +62,20 @@ function showNotes() {
       note.name = answer.trim();
       document.querySelector("#note-status").textContent = "Note edited";
       showNotes();
-      });
-      item.append(editBtn);
+      });      
+
+    //Table formatting:
+    const row = document.createElement("tr");
+      const noteCell = document.createElement("td");
+      noteCell.textContent = note.name;
+      const btnCell = document.createElement("td");
+      btnCell.append(button, editBtn);
+      row.append(noteCell, btnCell);
+      document.querySelector("#note-rows").append(row);
       }
+  
   }
+
 showNotes();
 console.log(notes.length);
 console.log(notes[0].name);
@@ -91,3 +98,5 @@ const note = noteBox.value.trim();
   showNotes();
   });
 
+
+  

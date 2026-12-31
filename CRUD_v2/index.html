@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- mobile formatting done through head, meta, body, style, and media -->
 <html lang="en-US">
 
     <head>
@@ -6,8 +7,18 @@
       <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
       <title>My Notes Page</title>
       <style>
-        #note-list button {
-          margin-left: 8px;
+        #note-rows button {
+          margin-left: 2px;
+          margin-right: 2px;
+        }
+        .note-rows {
+          margin: 20px auto;
+          border-collapse: collapse;
+        }
+        .note-rows th,
+        .note-rows td{
+          border: 1.44px solid black;
+          padding: 4px;
         }
         .note-page { max-width: 700px; margin: 0 auto; font-family: Georgia, serif; }
         .note-search { display: flex; justify-content: center; gap: 12px; }
@@ -15,10 +26,13 @@
           .note-search { flex-direction: column; }
         }
         #note-heading { text-align: center; }
+        
       </style>
     </head>
      
   <body>
+
+
 
     <div class="note-page">
     <h2 id="note-heading">My Notes</h2>
@@ -28,8 +42,12 @@
       <button id="save-note" type="submit">Add</button>
     </div>
 
-    <ul id="note-list"></ul>
     <p id="note-status"></p>
+
+    <table class="note-rows">
+    <thead><tr><th>Notes</th><th>Actions</th></tr></thead>
+    <tbody id="note-rows"></tbody>
+    </table>
     </div>
 
     <script src="app.js"></script>
